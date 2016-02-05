@@ -57,7 +57,7 @@ interface BufferSyncer {
  
 ###BufferViewConfig
 ```java
-interface QBufferViewConfig {
+interface BufferViewConfig {
     @Core void requestAddBuffer(BufferId bufferId, int pos);
     @Core void requestMoveBuffer(BufferId bufferId, int pos);
     @Core void requestRemoveBuffer(BufferId bufferId);
