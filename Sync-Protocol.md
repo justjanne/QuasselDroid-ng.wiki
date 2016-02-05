@@ -1,6 +1,3 @@
-Sync Protocol
-=============
- 
 General
 -------
  
