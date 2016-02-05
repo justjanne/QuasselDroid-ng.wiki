@@ -229,7 +229,6 @@ type:
 | Field               | Type                         | Description           |
 |---------------------|------------------------------|-----------------------|
 | IrcUsersAndChannels | `IrcUsersAndChannels`        | --                    |
-| ServerList          | `VariantList<NetworkServer>` | --                    |
 | Supports            | `VariantMap`                 | --                    |
 | connectionState     | `int32`                      | --                    |
 | currentServer       | `string16`                   | --                    |
