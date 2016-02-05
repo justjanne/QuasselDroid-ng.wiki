@@ -1,1 +1,1 @@
-![Init Protocol](http://i.imgur.com/SRXFFCP.png)
+[![Protocol Flow](http://i.imgur.com/SRXFFCP.png)](http://i.imgur.com/SRXFFCP.png)
