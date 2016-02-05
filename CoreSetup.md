@@ -1,4 +1,4 @@
-[![Protocol Flow](http://i.imgur.com/vG3qaSN.png)](http://i.imgur.com/vG3qaSN.png)
+[![Protocol Flow](http://i.imgur.com/SRXFFCP.png)](http://i.imgur.com/SRXFFCP.png)
 
 When the client receives a CoreInitAck message, with "Configured" set to "False", 
 it will display to the user a list, allowing them to choose a StorageBackend from
