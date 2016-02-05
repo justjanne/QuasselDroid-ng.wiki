@@ -1,1 +1,1 @@
-![Init Protocol](http://i.imgur.com/p6HkXNp.png)
+![Init Protocol](http://i.imgur.com/SRXFFCP.png)
