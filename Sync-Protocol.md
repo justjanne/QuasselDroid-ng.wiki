@@ -27,10 +27,10 @@ interface AliasManager {
 ###BacklogManager
 ```java
 interface BacklogManager {
-    void requestBacklog(BufferId id, MsgId first, MsgId last, int limit, int additional);
-    void receiveBacklog(BufferId id, MsgId first, MsgId last, int limit, int additional, List<Message> messages);
-    void requestBacklogAll(MsgId first, MsgId last, int limit, int additional);
-    void receiveBacklogAll(MsgId first, MsgId last, int limit, int additional, List<Message> messages);
+    @Core void requestBacklog(BufferId id, MsgId first, MsgId last, int limit, int additional);
+    @Core void requestBacklogAll(MsgId first, MsgId last, int limit, int additional);
+    @Client void receiveBacklog(BufferId id, MsgId first, MsgId last, int limit, int additional, List<Message> messages);
+    @Client void receiveBacklogAll(MsgId first, MsgId last, int limit, int additional, List<Message> messages);
     void update(BacklogManager from);
 }
 ```
@@ -38,19 +38,19 @@ interface BacklogManager {
 ###BufferSyncer
 ```java
 interface BufferSyncer {
-    void setLastSeenMsg(BufferId buffer, MsgId msgId);
-    void requestSetLastSeenMsg(BufferId buffer, MsgId msgId);
-    void setMarkerLine(BufferId buffer, MsgId msgId);
-    void requestSetMarkerLine(BufferId buffer, MsgId msgId);
-    void requestRemoveBuffer(BufferId buffer);
-    void removeBuffer(BufferId buffer);
-    void requestRenameBuffer(BufferId buffer, String newName);
-    void renameBuffer(BufferId buffer, String newName);
-    void requestMergeBuffersPermanently(BufferId buffer1, BufferId buffer2);
-    void mergeBuffersPermanently(BufferId buffer1, BufferId buffer2);
-    void requestPurgeBufferIds();
-    void requestMarkBufferAsRead(BufferId buffer);
-    void markBufferAsRead(BufferId buffer);
+    @Core void requestSetLastSeenMsg(BufferId buffer, MsgId msgId);
+    @Core void requestSetMarkerLine(BufferId buffer, MsgId msgId);
+    @Core void requestRemoveBuffer(BufferId buffer);
+    @Core void requestRenameBuffer(BufferId buffer, String newName);
+    @Core void requestMergeBuffersPermanently(BufferId buffer1, BufferId buffer2);
+    @Core void requestPurgeBufferIds();
+    @Core void requestMarkBufferAsRead(BufferId buffer);
+    @Client void setLastSeenMsg(BufferId buffer, MsgId msgId);
+    @Client void setMarkerLine(BufferId buffer, MsgId msgId);
+    @Client void removeBuffer(BufferId buffer);
+    @Client void renameBuffer(BufferId buffer, String newName);
+    @Client void mergeBuffersPermanently(BufferId buffer1, BufferId buffer2);
+    @Client void markBufferAsRead(BufferId buffer);
     void update(BufferSyncer from);
 }
 ```
@@ -61,13 +61,13 @@ interface BufferViewConfig {
     @Core void requestAddBuffer(BufferId bufferId, int pos);
     @Core void requestMoveBuffer(BufferId bufferId, int pos);
     @Core void requestRemoveBuffer(BufferId bufferId);
-    @Core void requestSetBufferViewName(String bufferViewName);    
     @Core void requestRemoveBufferPermanently(BufferId bufferId);
+    @Core void requestSetBufferViewName(String bufferViewName);    
     @Client void addBuffer(BufferId bufferId, int pos);
     @Client void moveBuffer(BufferId bufferId, int pos);
     @Client void removeBuffer(BufferId bufferId);
     @Client void removeBufferPermanently(BufferId bufferId);
-    void setBufferViewName(String bufferViewName);
+    @Client void setBufferViewName(String bufferViewName);
     void setNetworkId(NetworkId networkId);
     void setAddNewBuffersAutomatically(boolean addNewBuffersAutomatically);
     void setSortAlphabetically(boolean sortAlphabetically);
