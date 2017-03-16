@@ -9,35 +9,35 @@ encoded strings with trailing null byte
 Primitive types are serialized by serializing each of their fields
 sequentially. 
 
-##struct String
+## struct String
 
 Strings are serialized as a signed int of the length in bytes (plus 1 for
 `string8-null`) plus their content in the specified encoding (plus one
 null-byte for `string8-null`).  
 If the length is -1, the String is to be considered equivalent to `NULL`.
 
-##struct StringList
+## struct StringList
 
 StringLists are serialized as an `int32` of the amount of elements, and a
 `string16` for each element.
 
-##struct Variant
+## struct Variant
 
 First, an `int32` for the type, then an `uint8` for an unknown value, then,
 if the type is a usertype, the typename as `string8-null`, and then the
 value in its own format.
 
-###struct Variant.List
+### struct Variant.List
 
 VariantLists are serialized as an `int32` of the length, and a `Variant` for
 each element.
 
-###struct Variant.Map
+### struct Variant.Map
 
 VariantMaps are serialized as an `int32` of the amount of keys, and then
 for each key a `string16` for the key and a `Variant` for each element.
 
-###enum Variant.Type
+### enum Variant.Type
 
 Warning: `string8` uses the id of QByteArray in the serialization.
 
@@ -67,7 +67,7 @@ Warning: `string8` uses the id of QByteArray in the serialization.
 |User         |`0x00000100`|
 |LastType     |`0xffffffff`|
 
-##struct DateTime
+## struct DateTime
 
 |Type   |Field      |Description                                          |
 |-------|-----------|-----------------------------------------------------|
@@ -75,13 +75,13 @@ Warning: `string8` uses the id of QByteArray in the serialization.
 |`int32`|millisOfDay|Milliseconds since start of day                      |
 |`uint8`|zone       |Timezone of DateTime, `0x00` is local, `0x01` is UTC |
 
-##struct Time
+## struct Time
 
 |Type   |Field      |Description                    |
 |-------|-----------|-------------------------------|
 |`int32`|millisOfDay|Milliseconds since start of day|
 
-##struct Protocol
+## struct Protocol
 
 |Type   |Field  |Description                        |
 |-------|-------|-----------------------------------|
@@ -89,14 +89,14 @@ Warning: `string8` uses the id of QByteArray in the serialization.
 |`int16`|extra  |Extra data, depends on the protocol|
 |`int8` |version|Protocol Version                   |
 
-###bitmask Protocol.Flags
+### bitmask Protocol.Flags
 
 |Type       |Value |
 |-----------|------|
 |ssl        |`0x01`|
 |compression|`0x02`|
 
-##struct BufferInfo
+## struct BufferInfo
 
 |Type     |Field    |Description                                     |
 |---------|---------|------------------------------------------------|
@@ -105,7 +105,7 @@ Warning: `string8` uses the id of QByteArray in the serialization.
 |`int16`  |type     |See below                                       |
 |`string8`|name     |BufferName as displayed to the user             |
 
-###enum BufferInfo.Type
+### enum BufferInfo.Type
 
 |Type   |Value |
 |-------|------|
@@ -114,7 +114,7 @@ Warning: `string8` uses the id of QByteArray in the serialization.
 |Query  |`0x04`|
 |Group  |`0x08`|
 
-##struct Message
+## struct Message
 
 |Type        |Field    |Description                                                                                 |
 |------------|---------|--------------------------------------------------------------------------------------------|
@@ -126,7 +126,7 @@ Warning: `string8` uses the id of QByteArray in the serialization.
 |`string8`   |sender   |The sender as `nick!ident@host`                                                             |
 |`string8`   |content  |The message content, already stripped from CTCP formatting, but containing mIRC format codes|
 
-###enum Message.Type
+### enum Message.Type
 
 |Type        |Value       |
 |------------|------------|
@@ -149,7 +149,7 @@ Warning: `string8` uses the id of QByteArray in the serialization.
 |NetsplitQuit|`0x00010000`|
 |Invite      |`0x00020000`|
 
-###bitmask Message.Flags
+### bitmask Message.Flags
 
 |Type      |Value       |
 |----------|------------|
