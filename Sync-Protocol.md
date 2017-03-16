@@ -16,7 +16,7 @@ client, and can therefore only be called by the core.
 Types
 -----
  
-###AliasManager
+### AliasManager
 ```java
 interface AliasManager {
     void addAlias(String name, String expansion);
@@ -24,7 +24,7 @@ interface AliasManager {
 }
 ```
  
-###BacklogManager
+### BacklogManager
 ```java
 interface BacklogManager {
     @Core void requestBacklog(BufferId id, MsgId first, MsgId last, int limit, int additional);
@@ -35,7 +35,7 @@ interface BacklogManager {
 }
 ```
  
-###BufferSyncer
+### BufferSyncer
 ```java
 interface BufferSyncer {
     @Core void requestSetLastSeenMsg(BufferId buffer, MsgId msgId);
@@ -55,7 +55,7 @@ interface BufferSyncer {
 }
 ```
  
-###BufferViewConfig
+### BufferViewConfig
 ```java
 interface BufferViewConfig {
     @Core void requestAddBuffer(BufferId bufferId, int pos);
@@ -80,7 +80,7 @@ interface BufferViewConfig {
 }
 ```
  
-###BufferViewManager
+### BufferViewManager
 ```java
 interface BufferViewManager {
     @Core void requestCreateBufferView(BufferViewConfig properties);
@@ -94,7 +94,7 @@ interface BufferViewManager {
 }
 ```
  
-###CertManager
+### CertManager
 ```java
 interface CertManager {
     void setSslKey(byte[] encoded);
@@ -103,7 +103,7 @@ interface CertManager {
 }
 ```
  
-###CoreInfo
+### CoreInfo
 ```java
 interface CoreInfo {
     void setCoreData(Map<String, QVariant> coreData);
@@ -111,7 +111,7 @@ interface CoreInfo {
 }
 ```
  
-###Identity
+### Identity
 ```java
 interface Identity {
     void setId(IdentityId id);
@@ -139,7 +139,7 @@ interface Identity {
 }
 ```
  
-###IgnoreListManager
+### IgnoreListManager
 ```java
 interface IgnoreListManager {
     @Core void requestRemoveIgnoreListItem(String ignoreRule);
@@ -168,7 +168,7 @@ interface IgnoreListManager {
 }
 ```
  
-###IrcChannel
+### IrcChannel
 ```java
 interface IrcChannel {
     void setTopic(String topic);
@@ -186,7 +186,7 @@ interface IrcChannel {
 }
 ```
  
-###IrcUser
+### IrcUser
 ```java
 interface IrcUser {
     void setAway(boolean away);    
@@ -214,7 +214,7 @@ interface IrcUser {
 }
 ```
  
-###Network
+### Network
 ```java
 interface Network {
     void setConnected(boolean isConnected);
@@ -272,7 +272,7 @@ interface Network {
 }
 ```
  
-###NetworkConfig
+### NetworkConfig
 ```java
 interface NetworkConfig {
     @Core void requestSetPingTimeoutEnabled(boolean pingTimeoutEnabled);
