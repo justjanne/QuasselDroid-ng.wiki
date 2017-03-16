@@ -6,7 +6,7 @@ Struct is sent/received during handshake, an additional key/value pair "MsgType"
 is added, which contains the name of the complexStruct’s type – for example
 "ClientInitAck" as String16 
 
-##complexStruct ClientInitAck
+## complexStruct ClientInitAck
 
 | Field           | Type                          | Description                                                                    |
 |-----------------|-------------------------------|--------------------------------------------------------------------------------|
@@ -15,7 +15,7 @@ is added, which contains the name of the complexStruct’s type – for example
 | CoreFeatures    | `uint8`                       | An int specifying the features the core supports                               |
 | StorageBackends | `VariantList<StorageBackend>` | A VariantList of StorageBackends, see below                                    |
 
-###complexStruct ClientInitAck.StorageBackend
+### complexStruct ClientInitAck.StorageBackend
 
 | Field         | Type         | Description                                                 |
 |---------------|--------------|-------------------------------------------------------------|
@@ -24,13 +24,13 @@ is added, which contains the name of the complexStruct’s type – for example
 | SetupKeys     | `StringList` | A list of keys that need to be set to configure the backend |
 | SetupDefaults | `VariantMap` | The default values for each key                             |
 
-##complexStruct CoreSetupData
+## complexStruct CoreSetupData
 
 | Field     | Type        | Description    |
 |-----------|-------------|----------------|
 | SetupData | `SetupData` | The setup data |
 
-###complexStruct SetupData
+### complexStruct SetupData
 
 | Field                | Type         | Description                                                                                                           |
 |----------------------|--------------|-----------------------------------------------------------------------------------------------------------------------|
@@ -39,17 +39,17 @@ is added, which contains the name of the complexStruct’s type – for example
 | Backend              | `string16`   | The DisplayName of the selected backend.                                                                              |
 | ConnectionProperties | `VariantMap` | The connection settings for the selected backend. The types of each value have to match the type of the default value |
 
-##complexStruct CoreSetupReject
+## complexStruct CoreSetupReject
 
 | Field | Type       | Description                                                                                     |
 |-------|------------|-------------------------------------------------------------------------------------------------|
 | Error | `string16` | The error message that will be displayed to the user as reason why configuring was not possible |
 
-##complexStruct CoreSetupAck
+## complexStruct CoreSetupAck
 
 This type contains no fields.
 
-##complexStruct Network::Server
+## complexStruct Network::Server
 
 Warning: This type has, when serialized, QVariantType "Network::Server" (which
 is a usertype), but actually is just a variantmap for the following complex
@@ -69,7 +69,7 @@ type:
 | ProxyUser  | `string16` | --          |
 | ProxyPass  | `string16` | --          |
 
-##complexStruct SessionState
+## complexStruct SessionState
 
 | Field       | Type                      | Description |
 |-------------|---------------------------|-------------|
@@ -77,7 +77,7 @@ type:
 | BufferInfos | `VariantList<BufferInfo>` | --          |
 | NetworkIds  | `VariantList<NetworkId>`  | --          |
 
-##complexStruct Identity
+## complexStruct Identity
 
 Warning: This type has, when serialized, QVariantType "Network::Server" (which
 is a usertype), but actually is just a variantmap for the following complex
@@ -105,14 +105,14 @@ type:
 | partReason              | `string16`   | --          |
 | quitReason              | `string16`   | --          |
 
-##complexStruct AliasManager
+## complexStruct AliasManager
 
 | Field      | Type         | Description |
 |------------|--------------|-------------|
 | names      | `StringList` | --          |
 | expansions | `StringList` | --          |
 
-##complexStruct BufferSyncer
+## complexStruct BufferSyncer
 
 | Field       | Type                   | Description |
 |-------------|------------------------|-------------|
@@ -120,7 +120,7 @@ type:
 | MarkerLines | `VariantList<Integer>` | --          |
 
 
-##complexStruct BufferViewConfig
+## complexStruct BufferViewConfig
 
 | Field                      | Type                   | Description |
 |----------------------------|------------------------|-------------|
@@ -137,13 +137,13 @@ type:
 | hideInactiveBuffers        | `bool`                 | --          |
 | RemovedBuffers             | `VariantList<Integer>` | --          |
 
-##complexStruct BufferViewManager
+## complexStruct BufferViewManager
 
 | Field         | Type                   | Description |
 |---------------|------------------------|-------------|
 | BufferViewIds | `VariantList<Integer>` | --          |
 
-##complexStruct IgnoreListManager
+## complexStruct IgnoreListManager
 
 | Field      | Type                   | Description |
 |------------|------------------------|-------------|
@@ -155,7 +155,7 @@ type:
 | strictness | `VariantList<Integer>` | --          |
 | ignoreRule | `StringList`           | --          |
 
-##complexStruct IrcChannel
+## complexStruct IrcChannel
 
 | Field     | Type         | Description |
 |-----------|--------------|-------------|
@@ -166,7 +166,7 @@ type:
 | ChanModes | `VariantMap` | --          |
 | encrypted | `bool`       | --          |
 
-##complexStruct IrcUser
+## complexStruct IrcUser
 
 | Field             | Type         | Description |
 |-------------------|--------------|-------------|
@@ -187,7 +187,7 @@ type:
 | userModes         | `string16`   | --          |
 | user              | `string16`   | --          |
 
-##complexStruct NetworkConfig
+## complexStruct NetworkConfig
 
 | Field              | Type    | Description |
 |--------------------|---------|-------------|
@@ -200,7 +200,7 @@ type:
 | pingInterval       | `int32` | --          |
 | maxPingCount       | `int32` | --          |
 
-##complexStruct NetworkInfo
+## complexStruct NetworkInfo
 
 | Field                     | Type                         | Description |
 |---------------------------|------------------------------|-------------|
@@ -224,7 +224,7 @@ type:
 | unlimitedReconnectRetries | `bool`                       | --          |
 | rejoinChannels            | `bool`                       | --          |
 
-##complexStruct Network
+## complexStruct Network
 
 | Field               | Type                         | Description           |
 |---------------------|------------------------------|-----------------------|
